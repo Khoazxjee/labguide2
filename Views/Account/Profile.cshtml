@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Profile";
+    var account = ViewBag.Account;
+}
+
+<div class="page-heading">
+    <p class="eyebrow">Account detail</p>
+    <h1>Your Profile</h1>
+</div>
+
+<section class="detail-layout">
+    <div>
+        <img src="@account.Avatar" alt="Avatar của @account.Name" class="detail-image" />
+    </div>
+    <div class="detail-content">
+        <h2>@account.Name</h2>
+        <dl class="info-list">
+            <div>
+                <dt>Email</dt>
+                <dd>@account.Email</dd>
+            </div>
+            <div>
+                <dt>Phone</dt>
+                <dd>@account.Phone</dd>
+            </div>
+            <div>
+                <dt>Address</dt>
+                <dd>@account.Address</dd>
+            </div>
+            <div>
+                <dt>Gender</dt>
+                <dd>@(account.Gender == 1 ? "Male" : "Female")</dd>
+            </div>
+            <div>
+                <dt>Birthday</dt>
+                <dd>@account.Birthday.ToString("dd/MM/yyyy")</dd>
+            </div>
+            <div>
+                <dt>Bio</dt>
+                <dd>@account.Bio</dd>
+            </div>
+        </dl>
+        <a asp-route="account" class="btn btn-outline-danger">Back to list</a>
+    </div>
+</section>

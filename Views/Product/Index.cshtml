@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Product";
+    var categories = ViewBag.Categories;
+    var products = ViewBag.Products;
+    int? selectedCategoryId = ViewBag.SelectedCategoryId;
+    string? selectedCategoryName = ViewBag.SelectedCategoryName;
+}
+
+<div class="page-heading">
+    <p class="eyebrow">Bài tập tự làm</p>
+    <h1>Danh sách sản phẩm</h1>
+    <p>
+        Route hiện tại:
+        <strong>@(selectedCategoryId.HasValue ? $"/san-pham/danh-muc/{selectedCategoryId}" : "/san-pham")</strong>
+    </p>
+</div>
+
+<div class="product-layout">
+    <aside class="category-panel">
+        <h2>Danh mục</h2>
+        <a asp-route="products" class="category-link @(selectedCategoryId is null ? "active" : "")">Tất cả sản phẩm</a>
+        @foreach (var category in categories)
+        {
+            <a asp-route="products-by-category"
+               asp-route-categoryId="@category.Id"
+               class="category-link @(selectedCategoryId == category.Id ? "active" : "")">
+                @category.Name
+            </a>
+        }
+    </aside>
+
+    <section class="product-content">
+        <div class="section-title">
+            <h2>@(selectedCategoryName ?? "Tất cả sản phẩm")</h2>
+            <span>@products.Count sản phẩm</span>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var item in products)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <article class="product-card h-100">
+                        <img src="@item.Image" alt="@item.Name" class="product-image" />
+                        <div class="product-card-body">
+                            <div class="status-row">
+                                <span class="badge @(item.Status ? "text-bg-success" : "text-bg-secondary")">
+                                    @(item.Status ? "Còn hàng" : "Tạm hết")
+                                </span>
+                                <span>@item.CreatedAt.ToString("dd/MM/yyyy")</span>
+                            </div>
+                            <h3>@item.Name</h3>
+                            <p>@item.Description</p>
+                            <div class="price-row">
+                                <strong>@item.SalePrice.ToString("N0") VND</strong>
+                                <span>@item.Price.ToString("N0") VND</span>
+                            </div>
+                            <a asp-route="product-detail" asp-route-id="@item.Id" class="btn btn-primary w-100">Chi tiết</a>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </section>
+</div>

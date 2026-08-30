@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Product Detail";
+    var product = ViewBag.Product;
+    var category = ViewBag.Category;
+}
+
+<div class="page-heading">
+    <p class="eyebrow">Chi tiết sản phẩm</p>
+    <h1>@product.Name</h1>
+    <p>URL chi tiết có dạng <strong>/san-pham/chi-tiet/@product.Id</strong>.</p>
+</div>
+
+<section class="detail-layout">
+    <div>
+        <img src="@product.Image" alt="@product.Name" class="detail-image product-detail-image" />
+    </div>
+    <div class="detail-content">
+        <span class="badge @(product.Status ? "text-bg-success" : "text-bg-secondary")">
+            @(product.Status ? "Còn hàng" : "Tạm hết")
+        </span>
+        <h2>@product.Name</h2>
+        <p class="detail-description">@product.Description</p>
+        <dl class="info-list">
+            <div>
+                <dt>Id</dt>
+                <dd>@product.Id</dd>
+            </div>
+            <div>
+                <dt>CategoryId</dt>
+                <dd>@product.CategoryId - @category?.Name</dd>
+            </div>
+            <div>
+                <dt>Price</dt>
+                <dd>@product.Price.ToString("N0") VND</dd>
+            </div>
+            <div>
+                <dt>SalePrice</dt>
+                <dd>@product.SalePrice.ToString("N0") VND</dd>
+            </div>
+            <div>
+                <dt>CreatedAt</dt>
+                <dd>@product.CreatedAt.ToString("dd/MM/yyyy")</dd>
+            </div>
+        </dl>
+        <a asp-route="products" class="btn btn-outline-primary">Quay lại danh sách</a>
+    </div>
+</section>
