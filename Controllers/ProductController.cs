@@ -102,12 +102,12 @@ public class ProductController : Controller
         new()
         {
             Id = 8,
-            Name = "Balo Laptop Urban",
+            Name = "Ba lô Laptop Urban",
             Image = "/images/products/backpack.png",
             Price = 1190000,
             SalePrice = 890000,
             CategoryId = 4,
-            Description = "Balo chống sốc laptop, nhiều ngăn và chất liệu chống nước nhẹ.",
+            Description = "Ba lô chống sốc laptop, nhiều ngăn và chất liệu chống nước nhẹ.",
             Status = true,
             CreatedAt = new DateTime(2026, 8, 16)
         }

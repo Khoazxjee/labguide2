@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "Product Detail";
+    ViewData["Title"] = "Chi tiết sản phẩm";
     var product = ViewBag.Product;
     var category = ViewBag.Category;
 }
@@ -26,19 +26,19 @@
                 <dd>@product.Id</dd>
             </div>
             <div>
-                <dt>CategoryId</dt>
+                <dt>Danh mục</dt>
                 <dd>@product.CategoryId - @category?.Name</dd>
             </div>
             <div>
-                <dt>Price</dt>
+                <dt>Giá gốc</dt>
                 <dd>@product.Price.ToString("N0") VND</dd>
             </div>
             <div>
-                <dt>SalePrice</dt>
+                <dt>Giá bán</dt>
                 <dd>@product.SalePrice.ToString("N0") VND</dd>
             </div>
             <div>
-                <dt>CreatedAt</dt>
+                <dt>Ngày tạo</dt>
                 <dd>@product.CreatedAt.ToString("dd/MM/yyyy")</dd>
             </div>
         </dl>

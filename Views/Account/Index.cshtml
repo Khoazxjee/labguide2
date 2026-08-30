@@ -1,11 +1,11 @@
 @{
-    ViewData["Title"] = "Account";
+    ViewData["Title"] = "Tài khoản";
     var accounts = ViewBag.Accounts;
 }
 
 <div class="page-heading">
     <p class="eyebrow">Bài 1</p>
-    <h1>Danh sách Account</h1>
+    <h1>Danh sách tài khoản</h1>
     <p>Dữ liệu được tạo trong <strong>AccountController</strong> và gửi sang view bằng <strong>ViewBag.Accounts</strong>.</p>
 </div>
 
@@ -18,7 +18,7 @@
                 <div class="profile-card-body">
                     <h2>@item.Name</h2>
                     <p>@item.Bio</p>
-                    <a asp-route="profile" asp-route-id="@item.Id" class="btn btn-success w-100">Profile</a>
+                    <a asp-route="profile" asp-route-id="@item.Id" class="btn btn-success w-100">Xem hồ sơ</a>
                 </div>
             </article>
         </div>

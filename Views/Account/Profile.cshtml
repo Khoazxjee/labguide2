@@ -1,11 +1,11 @@
 @{
-    ViewData["Title"] = "Profile";
+    ViewData["Title"] = "Hồ sơ";
     var account = ViewBag.Account;
 }
 
 <div class="page-heading">
-    <p class="eyebrow">Account detail</p>
-    <h1>Your Profile</h1>
+    <p class="eyebrow">Chi tiết tài khoản</p>
+    <h1>Hồ sơ cá nhân</h1>
 </div>
 
 <section class="detail-layout">
@@ -20,26 +20,26 @@
                 <dd>@account.Email</dd>
             </div>
             <div>
-                <dt>Phone</dt>
+                <dt>Điện thoại</dt>
                 <dd>@account.Phone</dd>
             </div>
             <div>
-                <dt>Address</dt>
+                <dt>Địa chỉ</dt>
                 <dd>@account.Address</dd>
             </div>
             <div>
-                <dt>Gender</dt>
-                <dd>@(account.Gender == 1 ? "Male" : "Female")</dd>
+                <dt>Giới tính</dt>
+                <dd>@(account.Gender == 1 ? "Nam" : "Nữ")</dd>
             </div>
             <div>
-                <dt>Birthday</dt>
+                <dt>Ngày sinh</dt>
                 <dd>@account.Birthday.ToString("dd/MM/yyyy")</dd>
             </div>
             <div>
-                <dt>Bio</dt>
+                <dt>Giới thiệu</dt>
                 <dd>@account.Bio</dd>
             </div>
         </dl>
-        <a asp-route="account" class="btn btn-outline-danger">Back to list</a>
+        <a asp-route="account" class="btn btn-outline-danger">Quay lại danh sách</a>
     </div>
 </section>
